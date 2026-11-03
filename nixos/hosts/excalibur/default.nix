@@ -8,9 +8,4 @@
   ];
 
   networking.hostName = "excalibur";
-
-  specialisation = {
-    hybrid.configuration.imports = [ ./nvidia-hybrid.nix ];
-    discrete.configuration.imports = [ ./nvidia-discrete.nix ];
-  };
 }
