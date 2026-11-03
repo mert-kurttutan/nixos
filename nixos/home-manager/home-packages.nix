@@ -131,7 +131,7 @@
     kubernetes-helm
     lm_sensors # for `sensors` command
     pciutils # lspci
-    podman-desktop
+    # Podman Desktop will be provided by binary-flakes instead.
     # minikube # TODO: revisit; currently conflicts with kubectl via bin/kubectl
     sccache
     sysstat
