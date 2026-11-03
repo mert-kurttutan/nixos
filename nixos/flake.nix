@@ -7,14 +7,24 @@
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    common.url = "path:./common";
-    common.inputs.nixpkgs.follows = "nixpkgs";
-    common.inputs.binary-flakes.follows = "binary-flakes";
-    binary-flakes.url = "github:mert-kurttutan/binary-flakes";
-    typst.url = "github:mert-kurttutan/typst-nix";
-    typst.inputs.nixpkgs.follows = "nixpkgs";
+    common = {
+      url = "path:./common";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.binary-flakes.follows = "binary-flakes";
+    };
+    binary-flakes = {
+      url = "github:mert-kurttutan/binary-flakes";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    typst = {
+      url = "github:mert-kurttutan/typst-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     git-xet.url = "github:mert-kurttutan/git-xet-nix";
-    cecc-linux.url = "github:mert-kurttutan/cecc-linux-nix";
+    cecc-linux = {
+      url = "github:mert-kurttutan/cecc-linux-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
