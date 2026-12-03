@@ -1,5 +1,12 @@
 # Excalibur freeze investigation
 
+## Hardware
+
+Excalibur has a 13th Gen Intel Core i9-13900HX with 24 cores: 8 Performance
+cores (P-cores) and 16 Efficient cores (E-cores), for 32 logical CPUs total.
+The `intel_idle.max_cstate=1` workaround limits CPU idle states; it does not
+disable the E-cores.
+
 ## Boot parameter results
 
 | Configuration | Boot kernel parameters | Prevented freezes? | Evidence / status |
@@ -7,7 +14,6 @@
 | Normal boot (`boot.nix`) | `intel_idle.max_cstate=1`, `acpi_backlight=native`, `nvidia-drm.fbdev=1`, `i915.force_probe=a788` | **Yes** | Confirmed working; retain as the fallback. |
 | `default-cstates` | `acpi_backlight=native`, `nvidia-drm.fbdev=1`, `i915.force_probe=a788` | **Unknown** | Tested for battery performance; freeze outcome is not recorded. |
 | `default-cstates-no-igpu-dc` | `acpi_backlight=native`, `nvidia-drm.fbdev=1`, `i915.force_probe=a788`, `i915.enable_dc=0` | **No** | Operator reported that it still froze. |
-| `acpi-cpu-idle` | `acpi_backlight=native`, `nvidia-drm.fbdev=1`, `i915.force_probe=a788`, `intel_idle.max_cstate=0` | Not tested | Available as a test specialization; intended to let `acpi_idle` provide idle states. |
 | `pcie-aspm-off` | `intel_idle.max_cstate=1`, `acpi_backlight=native`, `nvidia-drm.fbdev=1`, `i915.force_probe=a788`, `pcie_aspm=off` | Not tested | Proposed only; would isolate ASPM while retaining the known-good C-state cap. |
 | `default-cstates-pcie-aspm-off` | `acpi_backlight=native`, `nvidia-drm.fbdev=1`, `i915.force_probe=a788`, `pcie_aspm=off` | Not tested | Proposed only; would test whether disabling ASPM permits uncapped CPU idle states. |
 
@@ -23,19 +29,22 @@ The normal boot configuration in `boot.nix` is the only configuration so far con
 "i915.force_probe=a788"
 ```
 
-Keep this as the fallback while testing alternatives.
+The Excalibur machine freezes when `intel_idle.max_cstate=1` is absent from the
+boot kernel parameters. Keep this parameter enabled as the current workaround.
+When the laptop is unplugged, this workaround also reduces laptop and GPU
+performance. A future fix should prevent the CPU freezes without reducing
+performance on battery.
 
 ## Failed test
 
 `default-cstates-no-igpu-dc` removed `intel_idle.max_cstate=1` and added `i915.enable_dc=0`. The operator reported that it still froze. Disabling Intel iGPU display power states alone is not sufficient to replace the known-good CPU idle restriction.
 
-## ACPI CPUIdle test
+## Follow-up
 
-`boot.nix` now defines an `acpi-cpu-idle` specialization. It replaces only `intel_idle.max_cstate=1` with `intel_idle.max_cstate=0`, preserving the other active kernel parameters. The normal boot remains the fallback.
-
-Linux kernel documentation says `intel_idle.max_cstate=0` disables the `intel_idle` driver and allows `acpi_idle` to be used. This tests a different CPUIdle driver while leaving its available states to ACPI, rather than imposing a `max_cstate=1` cap. Verify the active driver after boot under `/sys/devices/system/cpu/cpuidle/current_driver`, then test the conditions that previously caused the freeze. If it remains stable, compare battery performance. Revert to the normal boot immediately if it freezes.
-
-After rebuilding the configuration, test `acpi-cpu-idle` by itself. Record whether it freezes, the active CPUIdle driver, power source, workload, and battery performance. Compare against normal boot under similar conditions. Do not combine this with a GPU-mode change during the test.
+Investigate a fix for the CPU freeze that allows the laptop and GPU to retain
+their normal performance while running on battery. Until a stable fix is found
+and tested, keep `intel_idle.max_cstate=1` enabled. Record freeze behavior,
+power source, workload, and laptop/GPU performance for each future experiment.
 
 ## Other candidate if ACPI idle also freezes
 
