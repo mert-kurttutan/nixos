@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+
+# Keep work authentication, settings, and sessions separate from personal Codex.
+export CODEX_HOME="$HOME/.codex-work"
+umask 077
+mkdir -p "$CODEX_HOME"
+
+exec codex "$@"

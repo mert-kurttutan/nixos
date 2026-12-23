@@ -21,6 +21,29 @@ For another machine, generate its own `hardware-configuration.nix`, add a new
 directory under `nixos/hosts/`, and give it a separate `nixosConfigurations`
 entry in `nixos/flake.nix`.
 
+## Separate Codex accounts
+
+Run `./update-system.nu` to install Codex through Nix and copy the shell
+wrapper from `dotfiles/.local/bin/codex-work` to `~/.local/bin/codex-work`.
+The wrapper is installed directly by Nushell, without a Nix package.
+The dotfile installers also include it. Keep `~/.local/bin` on your shell's
+`PATH`.
+
+```bash
+codex login             # Sign in to your personal account.
+codex-work login        # Sign in to your work account.
+codex login status
+codex-work login status
+```
+
+Use `codex` for personal work and `codex-work` for work. The wrapper sets
+`CODEX_HOME=~/.codex-work` and runs the same Codex package, preserving
+its NixOS audio support. Personal Codex normally uses `~/.codex`.
+The work directory starts with its own settings, login, and session history;
+personal credentials and configuration are not copied. Work-specific settings
+belong in `~/.codex-work/config.toml`. Run `codex-work logout` to sign out of
+the work account independently.
+
 ## Terminal workflow shortcuts
 
 Install the executable helper scripts into `~/.local/bin`:

@@ -1,6 +1,7 @@
 #!/usr/bin/env nu
 
 const flake_dir = path self nixos
+const codex_work_source = path self "dotfiles/.local/bin/codex-work"
 const target_dir = "/etc/nixos"
 const host = "excalibur"
 
@@ -24,6 +25,13 @@ def main [
 
   print $"Rebuilding ($host) from ($target_dir)"
   sudo nixos-rebuild switch --flake $"($target_dir)#($host)"
+
+  let bin_dir = ($env.HOME | path join ".local" "bin")
+  let codex_work_target = ($bin_dir | path join "codex-work")
+  print $"Installing ($codex_work_target)"
+  mkdir $bin_dir
+  cp --force $codex_work_source $codex_work_target
+  chmod 755 $codex_work_target
 
   print "Removing old NixOS generations"
   sudo nix-collect-garbage -d
