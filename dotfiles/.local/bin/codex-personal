@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+
+# Select personal Codex even when launched from a work Codex session.
+export CODEX_HOME="$HOME/.codex"
+umask 077
+mkdir -p "$CODEX_HOME"
+
+exec codex -c 'cli_auth_credentials_store="file"' "$@"

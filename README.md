@@ -24,21 +24,25 @@ entry in `nixos/flake.nix`.
 ## Separate Codex accounts
 
 Run `./update-system.nu` to install Codex through Nix and copy the shell
-wrapper from `dotfiles/.local/bin/codex-work` to `~/.local/bin/codex-work`.
-The wrapper is installed directly by Nushell, without a Nix package.
+wrappers from `dotfiles/.local/bin/` to `~/.local/bin/`.
+The wrappers are installed directly by Nushell, without a Nix package.
 The dotfile installers also include it. Keep `~/.local/bin` on your shell's
 `PATH`.
 
 ```bash
-codex login             # Sign in to your personal account.
+codex-personal login    # Sign in to your personal account.
 codex-work login        # Sign in to your work account.
-codex login status
+codex-personal login status
 codex-work login status
 ```
 
-Use `codex` for personal work and `codex-work` for work. The wrapper sets
-`CODEX_HOME=~/.codex-work` and runs the same Codex package, preserving
-its NixOS audio support. Personal Codex normally uses `~/.codex`.
+Use `codex-personal` for personal work and `codex-work` for work. Both wrappers
+explicitly set `CODEX_HOME` (`~/.codex` and `~/.codex-work`, respectively) and
+`cli_auth_credentials_store="file"`. Credentials are saved in each directory's
+`auth.json`. Keep these files private.
+Both commands use the same Codex package with NixOS audio support.
+Plain `codex` inherits `CODEX_HOME`, so running it from a work session can select
+the work account. Use the explicit wrappers to keep account selection reliable.
 The work directory starts with its own settings, login, and session history;
 personal credentials and configuration are not copied. Work-specific settings
 belong in `~/.codex-work/config.toml`. Run `codex-work logout` to sign out of
