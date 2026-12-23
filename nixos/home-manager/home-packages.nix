@@ -20,6 +20,7 @@
     # gitbutler
 
     # CLI utils
+    inputs.binary-flakes.packages.${pkgs.stdenv.hostPlatform.system}.antigravity-cli
     bash-completion
     bc
     bottom
