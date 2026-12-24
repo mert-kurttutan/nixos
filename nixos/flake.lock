@@ -8,11 +8,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798064308,
-        "narHash": "sha256-6zHtdlNLvMh2D9ts8Ref7EFP1gASC1YaMMrnToU4Yz0=",
+        "lastModified": 1798114745,
+        "narHash": "sha256-RSv29dHzLUqhTo9MfKLvUQ4nGslPrXOSoZN8u46dSfU=",
         "owner": "mert-kurttutan",
         "repo": "binary-flakes",
-        "rev": "32448c4df047c2234f606b4fb5660e15b987662b",
+        "rev": "523feb000b776f6467839301a297c31d272499bd",
         "type": "github"
       },
       "original": {

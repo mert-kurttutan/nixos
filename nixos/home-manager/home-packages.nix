@@ -3,6 +3,8 @@
   home.packages = with pkgs; [
     # Packages in each category are sorted alphabetically
     # Desktop apps
+    inputs.binary-flakes.packages.${pkgs.stdenv.hostPlatform.system}.antigravity-desktop
+    inputs.binary-flakes.packages.${pkgs.stdenv.hostPlatform.system}.chatgpt
     # anki
     # code-cursor
     # imv
@@ -21,6 +23,8 @@
 
     # CLI utils
     inputs.binary-flakes.packages.${pkgs.stdenv.hostPlatform.system}.antigravity-cli
+    inputs.binary-flakes.packages.${pkgs.stdenv.hostPlatform.system}.kimi-code
+    inputs.binary-flakes.packages.${pkgs.stdenv.hostPlatform.system}.zcode
     bash-completion
     bc
     bottom
