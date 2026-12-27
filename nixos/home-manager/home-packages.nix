@@ -107,7 +107,6 @@
     # it provides the command `nom` works just like `nix`
     # with more details log output
     cachix
-    devenv
     nil
     nix-output-monitor
     # productivity

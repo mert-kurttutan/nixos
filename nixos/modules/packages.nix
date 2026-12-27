@@ -9,7 +9,6 @@
     s-tui
     stress
     gparted
-    devenv
     vim
     brightnessctl
     lshw
