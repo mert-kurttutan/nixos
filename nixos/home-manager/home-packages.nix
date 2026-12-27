@@ -24,6 +24,7 @@
     # CLI utils
     inputs.binary-flakes.packages.${pkgs.stdenv.hostPlatform.system}.antigravity-cli
     inputs.binary-flakes.packages.${pkgs.stdenv.hostPlatform.system}.kimi-code
+    inputs.binary-flakes.packages.${pkgs.stdenv.hostPlatform.system}.pi-agent
     inputs.binary-flakes.packages.${pkgs.stdenv.hostPlatform.system}.zcode
     bash-completion
     bc
