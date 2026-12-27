@@ -11,7 +11,7 @@
     mplus-outline-fonts.githubRelease
     dina-font
     proggyfonts
-    iosevka
+    iosevka-bin
     nerd-fonts.iosevka
   ];
 
