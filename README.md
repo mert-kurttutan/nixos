@@ -112,10 +112,12 @@ exec bash -l
 nix --version
 nu --version
 codex --version
+agy --version
 ```
 
 The setup installs single-user Nix, enables flakes, and installs the shared
-tools from `nixos/common/flake.nix`, including Codex. It does not modify
+tools from `nixos/common/flake.nix`, including Codex and the Antigravity CLI
+(`agy`). It does not modify
 the Tenstorrent project.
 
 The remote VM setup also installs the repository dotfiles and copies the
