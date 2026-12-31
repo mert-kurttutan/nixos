@@ -46,7 +46,10 @@
               ripgrep
               shellcheck
             ]
-            ++ [ codexPackage ];
+            ++ [
+              codexPackage
+              binary-flakes.packages.${system}.antigravity-cli
+            ];
           ignoreCollisions = true;
           pathsToLink = [ "/bin" ];
         };
