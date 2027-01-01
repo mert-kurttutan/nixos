@@ -23,8 +23,9 @@ nu /home/kmert/nixos/scripts/utils/install-codex-skills.nu
 ```
 
 The installer copies skills from this checkout's `.agents/skills/` directory
-into the Codex skills directory. It uses `CODEX_HOME` when set, or
-`~/.codex` otherwise.
+into both `~/.codex/skills` (`codex-personal`) and `~/.codex-work/skills`
+(`codex-work`), plus `$CODEX_HOME/skills` if set to another path. Pass
+`--codex-home <path>` to target a single Codex home directory.
 
 ## Skill topic dispatch
 
